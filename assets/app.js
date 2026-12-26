@@ -3,7 +3,7 @@
 
   const CFG = window.EXITPROOF_CONFIG || {
     appName: "ExitProof",
-    priceUsd: 19,
+    priceUsd: 24,
     freeFileCap: 25,
     proPreunlocked: false,
     sellappUrl: "https://soldevtools.sell.app",
