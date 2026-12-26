@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>ExitProof — Offline EU Data Act Export Usability &amp; Cloud Switching Checker</title>
+  <meta name="description" content="100% offline browser auditor for SaaS &amp; cloud exports ahead of EU Data Act Article 29 (Jan 12, 2027). Check broken attachments, missing files, missing timestamps, and webhook dependencies without uploading your data.">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/exit-proof/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ExitProof — Offline EU Data Act Export Usability Checker">
+  <meta property="og:description" content="Switching charges end Jan 12, 2027 under EU Data Act Art. 29 — but is your export archive actually usable? Audit ZIP, JSON, CSV &amp; Markdown locally with zero uploads.">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/exit-proof/">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/exit-proof/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ExitProof — Offline EU Data Act Export Usability Checker">
+  <meta name="twitter:description" content="Audit ZIP, JSON, CSV &amp; Markdown exports 100% offline for missing files, broken attachments, missing timestamps, and webhook dependencies.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/exit-proof/assets/og-image.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ExitProof",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (100% Offline)",
+        "url": "https://tlf2232003-lgtm.github.io/exit-proof/",
+        "description": "100% offline browser tool to audit SaaS and cloud data exports (ZIP, JSON, CSV, Markdown) for broken attachments, missing files, missing timestamps, and webhook dependencies ahead of EU Data Act Article 29.",
+        "offers": [
+          { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does EU Data Act Article 29 make all cloud egress free from January 12, 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Regulation (EU) 2023/2854 Article 29 prohibits switching charges (including switching-related data egress fees) when switching to another provider or porting data back on-premises from January 12, 2027. Routine serving egress, cross-region traffic, standard service fees, proportionate early termination penalties, and custom single-customer services are not blanket-waived."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ExitProof upload my export archive or secrets to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. ExitProof enforces a strict Content-Security-Policy with connect-src 'none' and parses ZIP, JSON, CSV, and Markdown files locally in your browser. Detected credential references are redacted in reports."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the generated switching notice draft legal advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is an editable operational planning template only. Have qualified legal counsel review any formal switching notice before sending it to a provider."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span>ExitProof</span>
+        <span class="badge ok">100% Offline &middot; CSP connect-src 'none'</span>
+      </div>
+      <div>
+        <span id="proStatusBadge" class="badge info">FREE TIER (25-FILE CAP)</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="countdown-strip">
+        <span class="badge ok">EU Data Act Art. 29</span>
+        <span id="countdownValue" class="countdown-num">Calculating countdown...</span>
+        <span style="color:var(--muted);font-size:0.86rem;">Switching-charge prohibition takes effect <strong>Jan 12, 2027</strong> (Regulation (EU) 2023/2854)</span>
+      </div>
+      <h1>Switching Charges End Jan 12, 2027 &mdash; Verify Your Export Archive Actually Works</h1>
+      <p class="lead">
+        Drop any SaaS or cloud export (<code>.zip</code>, <code>.json</code>, <code>.jsonl</code>, <code>.csv</code>, <code>.md</code>) directly into your browser.
+        ExitProof audits missing files, broken attachment &amp; internal links, missing timestamps, and webhook/OAuth dependencies 100% locally &mdash; zero bytes uploaded.
+      </p>
+      <div class="scope-grid">
+        <div class="scope-box">
+          <strong>What Art. 29 Prohibits (from Jan 12, 2027)</strong>
+          <ul>
+            <li>Switching charges imposed on customers switching to another data processing provider or porting back to on-premises infrastructure, including switching-related egress fees.</li>
+          </ul>
+        </div>
+        <div class="scope-box">
+          <strong>What Art. 29 Does NOT Automatically Waive</strong>
+          <ul>
+            <li>Routine serving egress or normal cross-region traffic, standard service fees, proportionate early-termination penalties, or services custom-built for a single customer.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Audit Your Export Archive (100% Local)</h2>
+      <p class="sub">Inspects ZIP (Stored &amp; Deflate), JSON/JSONL, CSV, Markdown, HTML, and YAML/config files in memory. Nothing leaves your machine.</p>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop export files or ZIP archive">
+        <strong>Drop a <code>.zip</code> archive or export files here</strong>
+        <p>Checks: 0-byte/corrupt files &middot; broken relative links &amp; attachments &middot; missing/invalid timestamps &middot; CSV column mismatches &middot; webhooks &amp; OAuth callbacks</p>
+        <div class="btn-row">
+          <button type="button" id="btnPickFiles" class="primary">Select Files / ZIP</button>
+          <button type="button" id="btnPickFolder">Select Export Folder</button>
+          <button type="button" id="btnLoadSample">Load Sample SaaS Export</button>
+        </div>
+        <p id="dropStatus" class="status-msg">Ready. Strict CSP blocks all outbound network requests.</p>
+      </div>
+      <input id="fileInput" type="file" multiple class="hidden" accept=".zip,.json,.jsonl,.csv,.tsv,.md,.markdown,.txt,.html,.htm,.yaml,.yml,.env,.xml">
+      <input id="folderInput" type="file" webkitdirectory directory multiple class="hidden">
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <h2>2. Export Usability Report</h2>
+      <div id="capBanner" class="notice-banner hidden"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">Usability Score</div>
+          <div id="kpiScore" class="val ok">--</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Files Audited</div>
+          <div id="kpiFiles" class="val">0</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Critical Issues</div>
+          <div id="kpiCritical" class="val danger">0</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Warnings</div>
+          <div id="kpiWarnings" class="val warn">0</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Webhooks &amp; Deps</div>
+          <div id="kpiDeps" class="val">0</div>
+        </div>
+      </div>
+
+      <div class="btn-row left" style="margin-bottom:16px;">
+        <button type="button" id="btnExportMd" class="primary">Download Summary (Markdown &middot; Free)</button>
+        <button type="button" id="btnExportCsv">Download Issues CSV (Pro)</button>
+        <button type="button" id="btnExportDepsCsv">Download Dependencies CSV (Pro)</button>
+        <button type="button" id="btnExportJson">Download Full JSON Evidence Pack (Pro)</button>
+      </div>
+
+      <h3 style="margin:14px 0 8px;font-size:1rem;">Export Integrity Findings</h3>
+      <div class="tabs">
+        <button type="button" class="tab-btn filter-btn active" data-filter="all">All Issues</button>
+        <button type="button" class="tab-btn filter-btn" data-filter="critical">Critical Only</button>
+        <button type="button" class="tab-btn filter-btn" data-filter="warning">Warnings Only</button>
+      </div>
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Category</th>
+              <th>File</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="issuesTbody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:14px 0 8px;font-size:1rem;">Integration, Webhook &amp; Credential Dependency Inventory</h3>
+      <p class="sub">Detected third-party APIs, webhooks, OAuth callbacks, internal hosts, and redacted credential keys you must re-point after switching.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Service / Host</th>
+              <th>Endpoint (Redacted)</th>
+              <th>Found In</th>
+              <th>Migration Action</th>
+            </tr>
+          </thead>
+          <tbody id="depsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Editable Switching &amp; Export Request Draft</h2>
+      <div class="notice-banner">
+        <strong>Not Legal Advice:</strong> This generator produces an editable operational draft for IT/procurement planning only. It does not constitute legal advice. Review with qualified counsel before sending formal switching notices.
+      </div>
+      <div class="form-grid">
+        <label class="field">Your Organization
+          <input type="text" id="fCustomer" placeholder="Acme Ops GmbH">
+        </label>
+        <label class="field">Current Provider
+          <input type="text" id="fProvider" placeholder="CloudSaaS Corp">
+        </label>
+        <label class="field">Account / Tenant ID
+          <input type="text" id="fAccount" placeholder="org_eu_12345">
+        </label>
+        <label class="field">Destination
+          <select id="fTarget">
+            <option value="an alternative data processing provider">Another Cloud / SaaS Provider</option>
+            <option value="our own on-premises / self-hosted infrastructure">On-Premises / Self-Hosted Infrastructure</option>
+          </select>
+        </label>
+        <label class="field">Target Switching Start Date
+          <input type="date" id="fDate" value="2027-01-15">
+        </label>
+        <label class="field">Requested Export Formats
+          <input type="text" id="fFormats" value="JSON, CSV, Markdown, and original binary attachments">
+        </label>
+      </div>
+      <textarea id="draftOutput" class="draft-area" aria-label="Editable switching notice draft"></textarea>
+      <div class="btn-row left">
+        <button type="button" id="btnCopyDraft" class="primary">Copy Draft</button>
+        <button type="button" id="btnDownloadDraft">Download Draft (.txt)</button>
+      </div>
+      <p id="draftMsg" class="status-msg"></p>
+    </section>
+
+    <section id="proSection" class="card">
+      <h2>ExitProof Pro &mdash; Offline Batch Auditor ($19 One-Time)</h2>
+      <div class="pro-box">
+        <div>
+          <p class="sub" style="margin-bottom:6px;">Free covers single-archive audits up to 25 files, Markdown summaries, and editable switching drafts. Upgrade once for full-scale migrations:</p>
+          <ul class="pro-list">
+            <li><strong>Unlimited files &amp; multi-archive folders</strong> (removes the 25-file free cap)</li>
+            <li><strong>Full Evidence Pack exports</strong>: Issues CSV, Integration &amp; Webhook Dependency Matrix CSV, and structured JSON report (all credential values redacted)</li>
+            <li><strong>Pre-unlocked standalone offline ZIP</strong> (<code>exitproof-pro-offline-v1.zip</code>) &mdash; run on air-gapped admin laptops forever with zero subscriptions</li>
+          </ul>
+          <div class="btn-row left">
+            <a id="btnBuyPro" class="btn primary" href="https://soldevtools.sell.app" target="_blank" rel="noopener noreferrer">Get ExitProof Pro ($19 One-Time)</a>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:0.9rem;">Already have an unlock code?</strong>
+          <p class="sub" style="margin:4px 0 8px;">Unlocks Pro features locally in this browser (no server check).</p>
+          <div class="unlock-row">
+            <input type="text" id="proCodeInput" placeholder="EXIT-PRO-XXXX" autocomplete="off">
+            <button type="button" id="btnUnlockPro">Unlock</button>
+          </div>
+          <p id="proGateMsg" class="status-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Does EU Data Act Article 29 make all cloud egress free on Jan 12, 2027?</summary>
+        <p>No. Under Regulation (EU) 2023/2854 Article 29, from January 12, 2027 providers of data processing services cannot impose switching charges (including switching-related data egress charges) when customers switch to another provider or port data back to on-premises infrastructure. Routine serving egress, normal cross-region traffic, standard service fees, proportionate early termination penalties, and custom-built single-customer services are not covered by a blanket waiver.</p>
+      </details>
+      <details>
+        <summary>How can I verify that ExitProof sends zero data over the network?</summary>
+        <p>Open DevTools &rarr; Network tab while auditing any file. ExitProof includes a strict <code>Content-Security-Policy: connect-src 'none'</code> header in <code>index.html</code>, loads zero external scripts or CDNs, and runs all ZIP/JSON/CSV/Markdown checks in local browser memory.</p>
+      </details>
+      <details>
+        <summary>Can I use the generated switching notice as legal counsel?</summary>
+        <p>No. The notice generator is an editable operational checklist and draft template only. Consult qualified legal counsel before sending formal contractual or statutory notices.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>ExitProof &middot; 100% Offline Export Usability &amp; Switching Checker</span>
+      <span>Reference: Regulation (EU) 2023/2854 (EU Data Act, Art. 29) &middot; Not Legal Advice</span>
+    </footer>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
